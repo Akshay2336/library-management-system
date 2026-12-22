@@ -1,14 +1,22 @@
 
 import { useState } from "react";
-import { MessageCircle, X, Send, Bot, User, LoaderCircle } from "lucide-react";
+import {
+  MessageCircle,
+  X,
+  Send,
+  Bot,
+  User,
+  LoaderCircle,
+} from "lucide-react";
 import axios from "axios";
 
 // Public ID of the Azure PDF chatbot.
 const CHATBOT_PUBLIC_ID = "3021f106-c78e-4b3a-bcb0-56faa95830fe";
 
-// Temporary API URL for local development.
-// We will replace this with your secure HTTPS tunnel URL.
-const API_BASE_URL = "http://localhost:5193";
+// Use the deployed Render API in production and localhost during development.
+const API_BASE_URL = import.meta.env.PROD
+  ? "https://chat-test-axkv.onrender.com"
+  : "http://localhost:5193";
 
 export default function ChatbotWidget() {
   // Controls whether the chatbot window is open.
@@ -45,7 +53,7 @@ export default function ChatbotWidget() {
     setIsLoading(true);
 
     try {
-      // Call the existing public chatbot endpoint.
+      // Call the public chatbot endpoint on the configured API.
       const response = await axios.post(
         `${API_BASE_URL}/api/chat/ask`,
         {
@@ -221,3 +229,4 @@ export default function ChatbotWidget() {
     </>
   );
 }
+
