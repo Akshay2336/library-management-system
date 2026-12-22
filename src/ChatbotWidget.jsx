@@ -11,7 +11,7 @@ import {
 import axios from "axios";
 
 // Public ID of the Azure PDF chatbot.
-const CHATBOT_PUBLIC_ID = "ec130f05-d910-442a-a22a-92c36b6f650c";
+const CHATBOT_PUBLIC_ID = "3021f106-c78e-4b3a-bcb0-56faa95830fe";
 
 // Use the deployed Render API in production and localhost during development.
 const API_BASE_URL = import.meta.env.PROD
