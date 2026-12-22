@@ -18,7 +18,7 @@ import QRAttendance from "./QRAttendance";
 import StudentAttendance from "./StudentAttendance";
 
 // Import the floating Azure PDF chatbot widget.
-import ChatbotWidget from "./components/ChatbotWidget";
+import ChatbotWidget from "./ChatbotWidget";
 
 function App() {
   return (
