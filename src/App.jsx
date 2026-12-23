@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./Navbar";
@@ -17,10 +18,28 @@ import AdminRoute from "./AdminRoute";
 import QRAttendance from "./QRAttendance";
 import StudentAttendance from "./StudentAttendance";
 
-// Import the floating Azure PDF chatbot widget.
-import ChatbotWidget from "./ChatbotWidget";
+// SaaS chatbot configuration.
+const CHATBOT_SCRIPT_URL = "http://localhost:5173/chatbot.js";
+const CHATBOT_PUBLIC_ID = "9b2aa1de-d679-4461-bc30-89123a5b2a6f";
 
 function App() {
+
+  // Load the chatbot script once when the website starts.
+  useEffect(() => {
+    const script = document.createElement("script");
+
+    script.src = CHATBOT_SCRIPT_URL;
+    script.dataset.chatbotId = CHATBOT_PUBLIC_ID;
+    script.async = true;
+
+    document.body.appendChild(script);
+
+    // Remove the script when the application unmounts.
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col">
@@ -86,9 +105,6 @@ function App() {
 
         {/* Existing Footer */}
         <Footer />
-
-        {/* Floating chatbot appears on every route. */}
-        <ChatbotWidget />
 
         {/* Existing toast notifications */}
         <ToastContainer
