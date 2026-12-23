@@ -20,7 +20,7 @@ import StudentAttendance from "./StudentAttendance";
 
 // SaaS chatbot configuration.
 const CHATBOT_SCRIPT_URL = "http://localhost:5173/chatbot.js";
-const CHATBOT_PUBLIC_ID = "9b2aa1de-d679-4461-bc30-89123a5b2a6f";
+const CHATBOT_PUBLIC_ID = "e8e248e4-e14b-43c3-9871-f18d5d390c5b";
 
 function App() {
 
