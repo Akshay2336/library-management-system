@@ -1,5 +1,4 @@
 
-import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./Navbar";
@@ -18,42 +17,7 @@ import AdminRoute from "./AdminRoute";
 import QRAttendance from "./QRAttendance";
 import StudentAttendance from "./StudentAttendance";
 
-// SaaS chatbot configuration.
-// Hosted chatbot script URL.
-const CHATBOT_SCRIPT_URL =
-  "https://chat-test-fawn.vercel.app/chatbot.js";
-
-// Public ID of this Library Management System chatbot.
-const CHATBOT_PUBLIC_ID =
-  "3c3291c5-4e34-4f10-9e5d-d6efe9b2dc3c";
-
 function App() {
-
-  // Load the SaaS chatbot script once when the website starts.
-  useEffect(() => {
-    // Prevent loading duplicate chatbot scripts.
-    const existingScript = document.querySelector(
-      `script[data-chatbot-id="${CHATBOT_PUBLIC_ID}"]`
-    );
-
-    if (existingScript) {
-      return;
-    }
-
-    const script = document.createElement("script");
-
-    script.src = CHATBOT_SCRIPT_URL;
-    script.dataset.chatbotId = CHATBOT_PUBLIC_ID;
-    script.async = true;
-
-    document.body.appendChild(script);
-
-    // Remove the chatbot script when the application unmounts.
-    return () => {
-      script.remove();
-    };
-  }, []);
-
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col">
