@@ -25,7 +25,7 @@ const CHATBOT_SCRIPT_URL =
 
 // Public ID of this Library Management System chatbot.
 const CHATBOT_PUBLIC_ID =
-  "3bde75d6-0f5a-4301-86e9-971c5511971e";
+  "3c3291c5-4e34-4f10-9e5d-d6efe9b2dc3c";
 
 function App() {
 
