@@ -19,13 +19,27 @@ import QRAttendance from "./QRAttendance";
 import StudentAttendance from "./StudentAttendance";
 
 // SaaS chatbot configuration.
-const CHATBOT_SCRIPT_URL = "http://localhost:5173/chatbot.js";
-const CHATBOT_PUBLIC_ID = "cda64182-4ab9-4fec-9832-571792c97dca";
+// Hosted chatbot script URL.
+const CHATBOT_SCRIPT_URL =
+  "https://chat-test-fawn.vercel.app/chatbot.js";
+
+// Public ID of this Library Management System chatbot.
+const CHATBOT_PUBLIC_ID =
+  "cda64182-4ab9-4fec-9832-571792c97dca";
 
 function App() {
 
-  // Load the chatbot script once when the website starts.
+  // Load the SaaS chatbot script once when the website starts.
   useEffect(() => {
+    // Prevent loading duplicate chatbot scripts.
+    const existingScript = document.querySelector(
+      `script[data-chatbot-id="${CHATBOT_PUBLIC_ID}"]`
+    );
+
+    if (existingScript) {
+      return;
+    }
+
     const script = document.createElement("script");
 
     script.src = CHATBOT_SCRIPT_URL;
@@ -34,7 +48,7 @@ function App() {
 
     document.body.appendChild(script);
 
-    // Remove the script when the application unmounts.
+    // Remove the chatbot script when the application unmounts.
     return () => {
       script.remove();
     };
@@ -124,3 +138,4 @@ function App() {
 }
 
 export default App;
+
